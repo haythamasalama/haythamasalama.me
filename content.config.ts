@@ -27,6 +27,15 @@ export default defineContentConfig({
         category: z.string(),
         icon: z.string(),
         readingTime: z.string(),
+        /** A line under the title of an article with a cover. */
+        subtitle: z.string().optional(),
+        /** A picture behind the title, with room for the text at its top left. */
+        cover: z.object({
+          src: z.string(),
+          alt: z.string(),
+          width: z.number(),
+          height: z.number()
+        }).optional(),
         /** The file as written, for the article's Markdown version (`<path>.md`). */
         rawbody: z.string(),
         sitemap: defineSitemapSchema({ z })
