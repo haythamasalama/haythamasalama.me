@@ -73,6 +73,11 @@ export function plainMarkdown (raw: string) {
       }
       case 'project-video':
         return `[Video: ${props.alt}](${props.src})${caption ? `\n\n*${caption}*` : ''}\n`;
+      case 'story-step': {
+        const media = props.poster ? `[Video: ${props.alt}](${props.src})` : `![${props.alt}](${props.src})`;
+
+        return `${caption}\n\n${media}\n\n*${props.caption}*\n`;
+      }
       case 'feature-grid': {
         const items = [...inner.matchAll(/title: (.+)\n\s+text: (.+)/g)]
           .map(([, title, text]) => `- **${quote(title!.trim())}**: ${quote(text!.trim())}`);
